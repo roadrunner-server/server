@@ -8,7 +8,7 @@ require (
 	github.com/roadrunner-server/config/v6 v6.0.0
 	github.com/roadrunner-server/endure/v2 v2.7.0
 	github.com/roadrunner-server/errors v1.6.0
-	github.com/roadrunner-server/logger/v6 v6.0.0
+	github.com/roadrunner-server/logger/v6 v6.0.1
 	github.com/roadrunner-server/metrics/v6 v6.1.0
 	github.com/roadrunner-server/pool/v2 v2.0.0
 	github.com/roadrunner-server/rpc/v6 v6.0.0
