@@ -102,8 +102,8 @@ func (p *Plugin) Init(cfg Configurer, log NamedLogger) error {
 	}
 
 	p.preparedEnvs = append(os.Environ(), RrRelay+"="+p.cfg.Relay)
-	if p.rpcCfg != nil && p.rpcCfg.Listen != "" {
-		p.preparedEnvs = append(p.preparedEnvs, RrRPC+"="+p.rpcCfg.Listen)
+	if p.rpcCfg != nil && !p.rpcCfg.Listen.IsEmpty() {
+		p.preparedEnvs = append(p.preparedEnvs, RrRPC+"="+p.rpcCfg.Listen.First())
 	}
 
 	// set env variables from the config
