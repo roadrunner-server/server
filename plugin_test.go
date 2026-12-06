@@ -484,3 +484,37 @@ func TestCreateProcessSingleArgument(t *testing.T) {
 
 	require.Equal(t, []string{"php"}, cmd.Args)
 }
+
+func TestInit_RPCLoadsFirstAddressForEnv(t *testing.T) {
+	for _, tt := range []struct {
+		name   string
+		listen any
+		want   string
+	}{
+		{name: "single string", listen: "tcp://127.0.0.1:6001", want: RrRPC + "=tcp://127.0.0.1:6001"},
+		{name: "address list uses first", listen: []string{"tcp://127.0.0.1:6002", "unix:///tmp/rpc.sock"}, want: RrRPC + "=tcp://127.0.0.1:6002"},
+		{name: "empty list omits env", listen: []string{}, want: ""},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			v := viper.New()
+			v.Set("server.command", "php worker.php")
+			v.Set("rpc.listen", tt.listen)
+
+			cfg, err := InitMockCfg(v)
+			require.NoError(t, err)
+
+			log := slog.New(slog.DiscardHandler)
+			p := &Plugin{}
+			require.NoError(t, p.Init(cfg, NewTestLogger(log)))
+			t.Cleanup(func() { _ = p.Stop(t.Context()) })
+
+			if tt.want == "" {
+				for _, env := range p.preparedEnvs {
+					require.NotContains(t, env, RrRPC+"=")
+				}
+				return
+			}
+			require.Contains(t, p.preparedEnvs, tt.want)
+		})
+	}
+}

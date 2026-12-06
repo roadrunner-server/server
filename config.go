@@ -44,7 +44,7 @@ type InitConfig struct {
 // RPCConfig should be in sync with rpc/config.go
 // Used to set RPC address env
 type RPCConfig struct {
-	Listen string `mapstructure:"listen"`
+	Listen tcplisten.Addresses `mapstructure:"listen"`
 }
 
 // InitDefaults for the server config
