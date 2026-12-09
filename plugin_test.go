@@ -2,17 +2,18 @@ package server
 
 import (
 	"bytes"
+	"context"
 	"io"
 	"log/slog"
 	"os"
 	"os/user"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
-
-	"slices"
 
 	"github.com/roadrunner-server/tcplisten"
 	"github.com/spf13/viper"
@@ -515,6 +516,115 @@ func TestInit_RPCLoadsFirstAddressForEnv(t *testing.T) {
 				return
 			}
 			require.Contains(t, p.preparedEnvs, tt.want)
+		})
+	}
+}
+
+type recordingLogger struct {
+	calls   []string
+	loggers map[string]*slog.Logger
+}
+
+func newRecordingLogger() *recordingLogger {
+	return &recordingLogger{
+		loggers: make(map[string]*slog.Logger),
+	}
+}
+
+func (rl *recordingLogger) NamedLogger(name string) *slog.Logger {
+	rl.calls = append(rl.calls, name)
+	if l, ok := rl.loggers[name]; ok {
+		return l
+	}
+	l := slog.New(slog.DiscardHandler)
+	rl.loggers[name] = l
+	return l
+}
+
+func TestInitWorkerLogChannel(t *testing.T) {
+	cases := []struct {
+		name         string
+		yamlCfg      string
+		overrideKey  string
+		overrideVal  any
+		wantCalls    []string
+		wantSeparate bool
+	}{
+		{
+			name: "worker channel configured in yaml",
+			yamlCfg: `server:
+  command: "php worker.php"
+logs:
+  mode: production
+  channels:
+    worker:
+      mode: raw
+`,
+			wantCalls:    []string{PluginName, WorkerLogChannel},
+			wantSeparate: true,
+		},
+		{
+			name: "worker channel configured via override",
+			yamlCfg: `server:
+  command: "php worker.php"
+logs:
+  mode: production
+`,
+			overrideKey:  "logs.channels.worker.mode",
+			overrideVal:  "raw",
+			wantCalls:    []string{PluginName, WorkerLogChannel},
+			wantSeparate: true,
+		},
+		{
+			name: "worker channel omitted falls back to server",
+			yamlCfg: `server:
+  command: "php worker.php"
+logs:
+  mode: production
+  channels:
+    server:
+      mode: production
+`,
+			wantCalls:    []string{PluginName},
+			wantSeparate: false,
+		},
+		{
+			name: "worker channel null falls back to server",
+			yamlCfg: `server:
+  command: "php worker.php"
+logs:
+  mode: production
+  channels:
+    worker:
+`,
+			wantCalls:    []string{PluginName},
+			wantSeparate: false,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			v := viper.New()
+			v.SetConfigType("yaml")
+			require.NoError(t, v.ReadConfig(strings.NewReader(tc.yamlCfg)))
+			if tc.overrideKey != "" {
+				v.Set(tc.overrideKey, tc.overrideVal)
+			}
+
+			cfg, err := InitMockCfg(v)
+			require.NoError(t, err)
+
+			rec := newRecordingLogger()
+			p := &Plugin{}
+			require.NoError(t, p.Init(cfg, rec))
+			t.Cleanup(func() { _ = p.Stop(context.Background()) })
+
+			require.Equal(t, tc.wantCalls, rec.calls)
+			if tc.wantSeparate {
+				require.NotSame(t, p.log, p.workerLog)
+			} else {
+				require.Same(t, p.log, p.workerLog)
+			}
 		})
 	}
 }
