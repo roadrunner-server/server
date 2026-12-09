@@ -2,17 +2,17 @@ module tests
 
 go 1.27
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/roadrunner-server/config/v6 v6.0.1
 	github.com/roadrunner-server/endure/v2 v2.7.2
 	github.com/roadrunner-server/errors v1.6.0
 	github.com/roadrunner-server/logger/v6 v6.0.1
-	github.com/roadrunner-server/metrics/v6 v6.1.0
+	github.com/roadrunner-server/metrics/v6 v6.2.0
 	github.com/roadrunner-server/pool/v2 v2.0.1
-	github.com/roadrunner-server/rpc/v6 v6.0.1
-	github.com/roadrunner-server/server/v6 v6.0.0
+	github.com/roadrunner-server/rpc/v6 v6.1.0
+	github.com/roadrunner-server/server/v6 v6.1.0
 	github.com/stretchr/testify v1.12.1
 )
 
@@ -37,11 +37,11 @@ require (
 	github.com/prometheus/common v0.74.0 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
 	github.com/roadrunner-server/events v1.1.0 // indirect
-	github.com/roadrunner-server/goridge/v4 v4.0.1 // indirect
+	github.com/roadrunner-server/goridge/v4 v4.0.2 // indirect
 	github.com/roadrunner-server/tcplisten v1.7.0 // indirect
 	github.com/sagikazarmark/locafero v0.12.0 // indirect
 	github.com/shirou/gopsutil v3.21.11+incompatible // indirect
-	github.com/spf13/afero v1.15.0 // indirect
+	github.com/spf13/afero v1.16.1 // indirect
 	github.com/spf13/cast v1.10.0 // indirect
 	github.com/spf13/pflag v1.1.0 // indirect
 	github.com/spf13/viper v1.21.0 // indirect
@@ -53,7 +53,7 @@ require (
 	go.uber.org/zap v1.28.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
