@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.2.0 (2026-12-09)
+
+### 🎯 Core
+
+- ✨ **Worker log channel**: Route worker standard error output through the optional `worker` logger channel when `logs.channels.worker` is configured, and fall back to the `server` channel when absent or `null`. Standalone workers (`NewWorker`), pools (`NewPool`), and optioned pools (`NewPoolWithOptions`) share this default while keeping caller-provided `WithStderrLogger` overrides intact. See [PR #177](https://github.com/roadrunner-server/server/pull/177) and [roadrunner#2423](https://github.com/roadrunner-server/roadrunner/issues/2423).
+- 📦 **Dependencies**: Update `github.com/roadrunner-server/pool/v2` to `v2.1.0`, `github.com/roadrunner-server/goridge/v4` to `v4.0.2`, `github.com/spf13/afero` to `v1.16.1`, `golang.org/x/sys` to `v0.51.0`, and the Go toolchain in `go.mod` to `go1.27.5`.
+
 ## 6.1.0 (2026-12-06)
 
 ### 🎯 Core
