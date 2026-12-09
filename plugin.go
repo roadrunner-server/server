@@ -27,8 +27,9 @@ type Plugin struct {
 
 	ids *ids
 
-	log     *slog.Logger
-	factory pool.Factory
+	log       *slog.Logger
+	workerLog *slog.Logger
+	factory   pool.Factory
 }
 
 // ids holds a resolved run-as user's numeric uid/gid pair.
@@ -86,6 +87,10 @@ func (p *Plugin) Init(cfg Configurer, log NamedLogger) error {
 	}
 
 	p.log = log.NamedLogger(PluginName)
+	p.workerLog = p.log
+	if cfg.Has(workerLogConfigKey) {
+		p.workerLog = log.NamedLogger(WorkerLogChannel)
+	}
 
 	// resolve the configured run-as user's uid/gid once
 	if p.cfg.User != "" {
@@ -159,7 +164,7 @@ func (p *Plugin) NewWorker(ctx context.Context, env map[string]string) (*worker.
 
 	spawnCmd := p.customCmd(env)
 
-	w, err := p.factory.SpawnWorkerWithContext(ctx, spawnCmd(nil))
+	w, err := p.factory.SpawnWorkerWithContext(ctx, spawnCmd(nil), worker.WithLog(p.log), worker.WithStderrLog(p.workerLog))
 	if err != nil {
 		return nil, errors.E(op, err)
 	}
@@ -172,7 +177,15 @@ func (p *Plugin) NewPool(ctx context.Context, cfg *pool.Config, env map[string]s
 	p.mu.Lock()
 	defer p.mu.Unlock()
 
-	pl, err := staticPool.NewPool(ctx, p.customCmd(env), p.factory, cfg, p.log, staticPool.WithQueueSize(cfg.MaxQueueSize))
+	pl, err := staticPool.NewPool(
+		ctx,
+		p.customCmd(env),
+		p.factory,
+		cfg,
+		p.log,
+		staticPool.WithQueueSize(cfg.MaxQueueSize),
+		staticPool.WithStderrLogger(p.workerLog),
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -184,7 +197,11 @@ func (p *Plugin) NewPoolWithOptions(ctx context.Context, cfg *pool.Config, env m
 	p.mu.Lock()
 	defer p.mu.Unlock()
 
-	pl, err := staticPool.NewPool(ctx, p.customCmd(env), p.factory, cfg, p.log, options...)
+	poolOpts := make([]staticPool.Options, 0, 1+len(options))
+	poolOpts = append(poolOpts, staticPool.WithStderrLogger(p.workerLog))
+	poolOpts = append(poolOpts, options...)
+
+	pl, err := staticPool.NewPool(ctx, p.customCmd(env), p.factory, cfg, p.log, poolOpts...)
 	if err != nil {
 		return nil, err
 	}

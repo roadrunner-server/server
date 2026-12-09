@@ -31,6 +31,10 @@ type Pool interface {
 const (
 	// PluginName for the server
 	PluginName string = "server"
+	// WorkerLogChannel is the optional logger channel for worker standard error output.
+	WorkerLogChannel string = "worker"
+	// workerLogConfigKey is the configuration key for the optional worker logger channel.
+	workerLogConfigKey string = "logs.channels.worker"
 	// RPCPluginName is the name of the RPC plugin, should be in sync with rpc/config.go
 	RPCPluginName string = "rpc"
 	// RrRelay env variable key (internal)

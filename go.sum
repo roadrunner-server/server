@@ -23,8 +23,8 @@ github.com/roadrunner-server/events v1.1.0 h1:kt0thyfOsSFHd5mS4tXYTOftrhDdYTN6el
 github.com/roadrunner-server/events v1.1.0/go.mod h1:gOdMYUPB0rozjaTeppbwnTw5XOQWAiMHsvRTj7CIGzI=
 github.com/roadrunner-server/goridge/v4 v4.0.2 h1:oglD9obOixdW0uAXxjt7PZIpcz2JEFwNlD9CUyhyW8o=
 github.com/roadrunner-server/goridge/v4 v4.0.2/go.mod h1:3SZ4+hORu31t5jmFnSMeRlWsyDA1EJwLBgdJ9+dPYRs=
-github.com/roadrunner-server/pool/v2 v2.0.1 h1:xYJZCdbNkqi6tn38vxxCcsC6Vj+zSFK6vL6fS7nGHn0=
-github.com/roadrunner-server/pool/v2 v2.0.1/go.mod h1:kXnJj3tvtrUsiwvNFFf2eNJn3DlC2UL+fHuz7tfNMPw=
+github.com/roadrunner-server/pool/v2 v2.1.0 h1:asLGZV9dbxD14sZ5t/Eaxf14GUDwqS4xUMj9u/SaLr8=
+github.com/roadrunner-server/pool/v2 v2.1.0/go.mod h1:UBao66hA43zhBh0rMmPHpcSqYAnGH3+gf15RNvC2TPc=
 github.com/roadrunner-server/tcplisten v1.7.0 h1:CIUy/pARV3I2tUhu5Truc9d/3ukcHNB2XdBUssRzft8=
 github.com/roadrunner-server/tcplisten v1.7.0/go.mod h1:MLOBst9PuiK3EE39VntIxRDu4xI46sa6xWJgjijez5c=
 github.com/rogpeppe/go-internal v1.16.0 h1:O9DK+vNMDVGLr2BeZqmpLeMjiMNkuXfcqntWbZV6S5g=
