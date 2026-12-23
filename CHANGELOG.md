@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.2.1 (2026-12-23)
+
+### 🎯 Core
+
+- 📦 **Dependencies**: Update `github.com/go-viper/mapstructure/v2` to `v2.6.0`, `github.com/spf13/cast` to `v1.11.0`, `golang.org/x/text` to `v0.45.0`, and test dependencies.
+
 ## 6.2.0 (2026-12-09)
 
 ### 🎯 Core
