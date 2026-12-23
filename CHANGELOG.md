@@ -1,11 +1,10 @@
 # Changelog
 
-## [6.2.1](https://github.com/roadrunner-server/server/compare/v6.2.0...v6.2.1) (2026-12-23)
+## 6.2.1 (2026-12-23)
 
+### 🎯 Core
 
-### Miscellaneous Chores
-
-* **release:** prepare v6.2.1 release ([607b254](https://github.com/roadrunner-server/server/commit/607b25408f3151d6447df7d25184afd00bc9dfbe))
+- 📦 **Dependencies**: Update `github.com/go-viper/mapstructure/v2` to `v2.6.0`, `github.com/spf13/cast` to `v1.11.0`, `golang.org/x/text` to `v0.45.0`, and test dependencies.
 
 ## 6.2.0 (2026-12-09)
 
