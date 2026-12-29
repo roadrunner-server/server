@@ -10,7 +10,7 @@ require (
 	github.com/roadrunner-server/errors v1.6.0
 	github.com/roadrunner-server/logger/v6 v6.0.1
 	github.com/roadrunner-server/metrics/v6 v6.2.0
-	github.com/roadrunner-server/pool/v2 v2.1.0
+	github.com/roadrunner-server/pool/v2 v2.1.1
 	github.com/roadrunner-server/rpc/v6 v6.1.0
 	github.com/roadrunner-server/server/v6 v6.2.1
 	github.com/stretchr/testify v1.12.1
@@ -36,7 +36,7 @@ require (
 	github.com/prometheus/client_model v0.6.3 // indirect
 	github.com/prometheus/common v0.75.0 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
-	github.com/roadrunner-server/events v1.1.0 // indirect
+	github.com/roadrunner-server/events v1.1.1 // indirect
 	github.com/roadrunner-server/goridge/v4 v4.0.2 // indirect
 	github.com/roadrunner-server/tcplisten v1.7.0 // indirect
 	github.com/sagikazarmark/locafero v0.12.0 // indirect

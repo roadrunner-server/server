@@ -19,12 +19,12 @@ github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdD
 github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
 github.com/roadrunner-server/errors v1.6.0 h1:0GJfuvv/gYnUckPyNHwDMsu+mGJKnI2yGav6tsSJABQ=
 github.com/roadrunner-server/errors v1.6.0/go.mod h1:1CrgdvGsD/Av1URt0xu1lbJ2J/CAngU+X0+JoK1O7l8=
-github.com/roadrunner-server/events v1.1.0 h1:kt0thyfOsSFHd5mS4tXYTOftrhDdYTN6elxXRE1T5nQ=
-github.com/roadrunner-server/events v1.1.0/go.mod h1:gOdMYUPB0rozjaTeppbwnTw5XOQWAiMHsvRTj7CIGzI=
+github.com/roadrunner-server/events v1.1.1 h1:x5Q0LGoLYoPAzC6jo7AQxieehVYj17h1alpvpsu/45M=
+github.com/roadrunner-server/events v1.1.1/go.mod h1:TsWx7AMXO7E0hGznkP0ylJtOQVOHPTaY9Z5NJ0fm+kM=
 github.com/roadrunner-server/goridge/v4 v4.0.2 h1:oglD9obOixdW0uAXxjt7PZIpcz2JEFwNlD9CUyhyW8o=
 github.com/roadrunner-server/goridge/v4 v4.0.2/go.mod h1:3SZ4+hORu31t5jmFnSMeRlWsyDA1EJwLBgdJ9+dPYRs=
-github.com/roadrunner-server/pool/v2 v2.1.0 h1:asLGZV9dbxD14sZ5t/Eaxf14GUDwqS4xUMj9u/SaLr8=
-github.com/roadrunner-server/pool/v2 v2.1.0/go.mod h1:UBao66hA43zhBh0rMmPHpcSqYAnGH3+gf15RNvC2TPc=
+github.com/roadrunner-server/pool/v2 v2.1.1 h1:yYxOu156LB1dcMzGhnvJghiD/X8i5erZGCgOLJOKxHg=
+github.com/roadrunner-server/pool/v2 v2.1.1/go.mod h1:5PO6xI0R7tJ0DY4sw3NxkKRhQO6J1GcPK65uLDPgDV4=
 github.com/roadrunner-server/tcplisten v1.7.0 h1:CIUy/pARV3I2tUhu5Truc9d/3ukcHNB2XdBUssRzft8=
 github.com/roadrunner-server/tcplisten v1.7.0/go.mod h1:MLOBst9PuiK3EE39VntIxRDu4xI46sa6xWJgjijez5c=
 github.com/rogpeppe/go-internal v1.16.0 h1:O9DK+vNMDVGLr2BeZqmpLeMjiMNkuXfcqntWbZV6S5g=

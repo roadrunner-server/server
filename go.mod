@@ -6,7 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/roadrunner-server/errors v1.6.0
-	github.com/roadrunner-server/pool/v2 v2.1.0
+	github.com/roadrunner-server/pool/v2 v2.1.1
 	github.com/roadrunner-server/tcplisten v1.7.0
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
@@ -24,7 +24,7 @@ require (
 	github.com/google/go-cmp v0.7.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
-	github.com/roadrunner-server/events v1.1.0 // indirect
+	github.com/roadrunner-server/events v1.1.1 // indirect
 	github.com/roadrunner-server/goridge/v4 v4.0.2 // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect
 	github.com/sagikazarmark/locafero v0.12.0 // indirect
