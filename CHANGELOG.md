@@ -1,11 +1,10 @@
 # Changelog
 
-## [6.2.2](https://github.com/roadrunner-server/server/compare/v6.2.1...v6.2.2) (2026-12-29)
+## 6.2.2 (2026-12-29)
 
+### 🎯 Core
 
-### Miscellaneous Chores
-
-* **deps:** update core RoadRunner dependencies ([d67fb18](https://github.com/roadrunner-server/server/commit/d67fb18684a88a5f3262fd45bb37d29838adb5cf))
+- 📦 **Dependencies**: Update `github.com/roadrunner-server/pool/v2` to `v2.1.1`, `github.com/roadrunner-server/events` to `v1.1.1`, and refresh test dependencies.
 
 ## 6.2.1 (2026-12-23)
 
